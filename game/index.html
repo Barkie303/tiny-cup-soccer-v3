@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiny Cup: Floodlight Champions</title>
+<style>
+  html,body{margin:0;padding:0;background:#071322;color:#eef6ff;font-family:Verdana,Geneva,sans-serif}
+  .wrap{max-width:980px;margin:14px auto;padding:0 10px}
+  canvas{display:block;width:960px;max-width:100%;height:auto;background:#0b2a1c;border:3px solid #ffd75e;border-radius:10px;box-shadow:0 10px 34px rgba(0,0,0,.55)}
+  .hint{font-size:13px;line-height:1.5;color:#cfe6ff;margin:8px 2px}
+  .hint b{color:#ffd75e}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <canvas id="floodlit-pitch" width="960" height="540" aria-label="Tiny Cup Floodlight Champions game canvas"></canvas>
+  <p class="hint"><b>Move</b> WASD/arrows · <b>Pass</b> J · <b>Through pass</b> K · <b>Shoot</b> hold &amp; release mouse (aim with mouse) · <b>Sprint</b> Shift · <b>Switch</b> Q · <b>Pause</b> P · <b>Restart</b> R. On the title screen pick a side with T, difficulty with 1/2/3, Enter starts the cup run, F jumps to the final.</p>
+</div>
+<script type="module" src="./src/main-stage.js"></script>
+</body>
+</html>
