@@ -281,6 +281,9 @@ function stageShootoutScene() {
   match.score = [2, 2];
   match.scorers.push({ name: 'Frost', teamKey: 'penguin', team: 1, minute: 88 });
   match.stats = { possession: [49, 41], shots: [11, 9], saves: [4, 5], passes: [58, 52] };
+  match.weather.updateForMinute(90, 96);
+  match.boosts = [{ turbo: 0, power: 0, stamina: 0 }, { turbo: 0, power: 0, stamina: 0 }];
+  match.powerups = [];
   match.bannerText = '';
   match.bannerUntil = 0;
   startShootout(match);

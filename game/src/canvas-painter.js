@@ -311,10 +311,10 @@ export function drawBracketPanel(ctx, career, x, y, w, h) {
     const isNext = !career.finished && index === career.stageIndex;
     const color = isNext ? '#7dff9a' : fixture.homeGoals === null ? '#cfe6ff' : '#9fc3e8';
     const marker = isNext ? '▶ ' : fixture.homeGoals === null ? '· ' : '✓ ';
-    writeText(ctx, marker + fixtureLine(fixture), x + 16, y + 46 + index * 24, 13.5, color, 'left');
+    writeText(ctx, marker + fixtureLine(fixture), x + 16, y + 42 + index * 20, 13, color, 'left');
   });
   const other = career.otherSemi;
-  writeText(ctx, `Other semi: ${SQUAD_BOOK[other.home].short} ${other.homeGoals}-${other.awayGoals} ${SQUAD_BOOK[other.away].short}`, x + 16, y + h - 16, 11.5, '#8fb6dd', 'left');
+  writeText(ctx, `Other semi: ${SQUAD_BOOK[other.home].short} ${other.homeGoals}-${other.awayGoals} ${SQUAD_BOOK[other.away].short}`, x + 16, y + h - 11, 11, '#8fb6dd', 'left');
 }
 
 function selectionChip(ctx, x, y, w, label, active) {
@@ -380,9 +380,9 @@ export function drawCover(ctx, view) {
   DIFFICULTY_TIERS.forEach((tier, index) => {
     selectionChip(ctx, 516 + index * 108, 500, 98, tier.label, view.tierIndex === index);
   });
-  writeText(ctx, 'ENTER  Start cup run', 806, 438, 13, '#7dff9a', 'left');
-  writeText(ctx, 'F  Quick final', 806, 462, 13, '#7dff9a', 'left');
-  writeText(ctx, 'Click works too', 806, 486, 11, '#9fc3e8', 'left');
+  writeText(ctx, 'ENTER  Cup run', 798, 438, 12.5, '#7dff9a', 'left');
+  writeText(ctx, 'F  Quick final', 798, 462, 12.5, '#7dff9a', 'left');
+  writeText(ctx, 'Click works too', 798, 486, 11, '#9fc3e8', 'left');
 }
 
 function drawPitchSurface(ctx, match, animTime) {
@@ -787,7 +787,15 @@ export function drawShootoutFrame(ctx, match, view) {
   drawPlayerToken(ctx, keeper, { x: PITCH.right - 22, y: keeperY }, false, false);
   const shooterName = currentShooterName(match);
   const shooter = match.players.find((p) => p.team === shootingTeam && p.name === shooterName);
-  drawPlayerToken(ctx, shooter, { x: PITCH.right - 150, y: cy + 6 }, shootingTeam === match.playerTeam, true);
+  drawPlayerToken(ctx, shooter, { x: PITCH.right - 150, y: cy + 6 }, false, false);
+  if (shootingTeam === match.playerTeam) {
+    ctx.strokeStyle = '#ffd75e';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(PITCH.right - 150, cy + 6, 16, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  writeText(ctx, shooterName, PITCH.right - 150, cy - 26, 13, '#ffffff');
   const ballX = so.state === 'result' ? PITCH.right - 30 : PITCH.right - 132;
   const ballY = so.state === 'result' && so.lastZone >= 0 ? cy + (so.lastZone - 1) * 34 : cy + 6;
   drawBallAt(ctx, ballX, ballY, 8, animTime * 2);
@@ -802,18 +810,18 @@ export function drawShootoutFrame(ctx, match, view) {
   writeText(ctx, `${shootoutScore(match, 0)} - ${shootoutScore(match, 1)}`, 650, 187, 22, '#ffffff');
   writeText(ctx, so.lastText, 480, 222, 12.5, '#d9ecff');
   if (so.state === 'aim') {
-    writeText(ctx, `${shooterName} to shoot — press SPACE or click to strike`, 480, 428, 14.5, '#ffffff');
+    writeText(ctx, `${shooterName} to shoot — press SPACE or click to strike`, 480, 416, 14.5, '#ffffff');
     ctx.fillStyle = '#223c5c';
-    ctx.fillRect(280, 446, 400, 16);
+    ctx.fillRect(280, 432, 400, 16);
     ctx.fillStyle = '#7dff9a';
-    ctx.fillRect(280 + (so.aimPos + 1) * 200 - 5, 442, 10, 24);
-    writeText(ctx, 'LEFT', 310, 478, 11, '#9fc3e8');
-    writeText(ctx, 'CENTRE', 480, 478, 11, '#9fc3e8');
-    writeText(ctx, 'RIGHT', 650, 478, 11, '#9fc3e8');
+    ctx.fillRect(280 + (so.aimPos + 1) * 200 - 5, 428, 10, 24);
+    writeText(ctx, 'LEFT', 310, 464, 11, '#ffffff');
+    writeText(ctx, 'CENTRE', 480, 464, 11, '#ffffff');
+    writeText(ctx, 'RIGHT', 650, 464, 11, '#ffffff');
   }
   if (so.state === 'dive') {
-    writeText(ctx, `${shooterName} shoots — pick your dive`, 480, 428, 14.5, '#ffffff');
-    writeText(ctx, 'A / ◀  Dive left      S / ▼  Stay centre      D / ▶  Dive right', 480, 458, 14, '#ffd75e');
+    writeText(ctx, `${shooterName} shoots — pick your dive`, 480, 416, 14.5, '#ffffff');
+    writeText(ctx, 'A / ◀  Dive left      S / ▼  Stay centre      D / ▶  Dive right', 480, 446, 14, '#ffd75e');
   }
   if (so.state === 'result' && so.decided >= 0) {
     writeText(ctx, `${SQUAD_BOOK[so.decided === 0 ? match.homeKey : match.awayKey].name} win the shootout`, 480, 440, 17, '#7dff9a');
