@@ -382,6 +382,9 @@ export function drawCover(ctx, view) {
   });
   writeText(ctx, 'ENTER  Start cup run', 806, 438, 13, '#7dff9a', 'left');
   writeText(ctx, 'F  Quick final', 806, 462, 13, '#7dff9a', 'left');
+  writeText(ctx, 'Click works too', 806, 486, 11, '#9fc3e8', 'left');
+}
+
 function drawPitchSurface(ctx, match, animTime) {
   ctx.fillStyle = '#0a1f3d';
   ctx.fillRect(0, 0, VIEW_W, VIEW_H);
