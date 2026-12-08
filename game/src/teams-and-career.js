@@ -64,13 +64,13 @@ export function currentFixture(career) {
   return career.fixtures[Math.min(career.stageIndex, career.fixtures.length - 1)];
 }
 
-export function recordFixtureResult(career, homeGoals, awayGoals, pensText, scorerRows) {
+export function recordFixtureResult(career, homeGoals, awayGoals, pensText, scorerRows, winnerTeam) {
   const fixture = currentFixture(career);
   fixture.homeGoals = homeGoals;
   fixture.awayGoals = awayGoals;
   fixture.pens = pensText || '';
   for (const row of scorerRows) career.scorerLedger.push(row);
-  const playerWon = homeGoals > awayGoals;
+  const playerWon = winnerTeam === 0 || winnerTeam === 1 ? winnerTeam === 0 : homeGoals > awayGoals;
   if (!playerWon) {
     career.finished = true;
     career.champion = false;
